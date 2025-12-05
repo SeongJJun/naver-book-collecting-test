@@ -1,3 +1,20 @@
 spring:
   application:
     name: naver-book-collector
+
+  kafka:
+    bootstrap-servers: localhost:9092  # 또는 실제 Kafka 주소
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+naver:
+  book:
+    base-url: https://openapi.naver.com
+    client-id: ${NAVER_BOOK_CLIENT_ID}
+    client-secret: ${NAVER_BOOK_CLIENT_SECRET}
+    search:
+      display: 10              # 한 번에 가져올 개수 (최대 100)
+      max-start: 1000           # start 최대값 (네이버 API 한계 고려해서 사용)
+      sort: date                # date 기준 정렬 (최신순)
+      request-interval-ms: 200  # 호출 사이에 잠깐 쉬는 시간(ms)
